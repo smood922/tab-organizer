@@ -48,7 +48,7 @@ aside .gather { color: var(--accent); }
 aside label { display: block; padding: 3px 0; color: var(--dim); }
 
 #columns { flex: 1; min-width: 0; display: flex; gap: 10px; padding: 12px; overflow-x: auto; }
-.win { flex: 1 0 270px; max-width: 420px; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; min-height: 0; }
+.win { flex: 1 0 270px; min-width: 0; max-width: 420px; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; min-height: 0; }
 .win.over { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .win > .head { display: flex; align-items: center; gap: 4px; padding: 7px 8px 7px 10px; border-bottom: 1px solid var(--line); cursor: grab; }
 .win .head h2 { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

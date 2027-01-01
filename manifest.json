@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tab Organizer",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Sort, move and merge tabs across windows, gather a domain into its own window, and stash tabs as a bookmark list.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxCp/TUpVl/ryJllBUI3vVg0C2OCWIxV1x0eE7tsilab8wYUFCh43kNKW1UYithQaZ8kAcF8wTH0JfEKd1+gexYdA/zR+OJ2fF4Tu9OZ41kSmgWCAJ+NU5j69qxB7pSSNDDGHycx/ku6uJ8qQaLZVVhFkSYlg0zG8GUKoxiCHERk0Maa7mRgvGZuJxD0RxGniDepVmK9+/ghF/m0bowlN3xeG8A17XCGW2nEHsahOjKDpLWILVKVrKrzk7MhWMzt9V5XqzyUpgUoMMRx84IIaEgiPWvKPYpTca37YmSvG0WeDwfkkxZYOca+42oTmfmwwwMH9VJQq8Yrt8gVp6gTfJwIDAQAB",
   "minimum_chrome_version": "121",

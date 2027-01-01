@@ -291,6 +291,12 @@ let testNo = 0;
     await row('a').click(); await page.keyboard.press('g'); await page.keyboard.press('Escape');
     assert.ok(await page.isHidden('#group-panel')); assert.ok(await page.isVisible('#selection'));
   });
+  await test('long titles do not widen the columns', async () => {
+    const long = 'a-very-long-title-'.repeat(12);
+    await setup([[A, long]], [[B, long]], [[A, long + '2']]);
+    const [view, last] = [await page.locator('#columns').boundingBox(), await page.locator('.win').last().boundingBox()];
+    assert.ok(last.x + last.width <= view.x + view.width, 'three windows fit without scrolling');
+  });
   await test('120 tabs sort correctly', async () => {
     await setup(Array.from({ length: 120 }, (_, i) => [i % 2 ? A : B, 't' + ((i * 37) % 120)]));
     const ms = await run(async () => { const t = performance.now(); const m = await import('./lib.js');
