@@ -1,0 +1,11 @@
+{
+  "name": "tab-organizer",
+  "private": true,
+  "scripts": {
+    "test": "node test/e2e.js",
+    "build": "node scripts/build.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

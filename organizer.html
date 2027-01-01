@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab Organizer</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="organizer.css">
+</head>
+<body>
+<header>
+  <nav>
+    <button id="nav-windows">Windows <span id="tab-count"></span></button>
+    <button id="nav-stash">Stash <span id="stash-count"></span></button>
+  </nav>
+  <input id="search" type="search" placeholder="Filter by title or URL ( / )" aria-label="Filter tabs" autocomplete="off" spellcheck="false">
+  <div class="tools" id="window-tools">
+    <select id="sort-all" aria-label="Sort every window">
+      <option value="">Sort all windows…</option>
+      <option value="domain">By domain</option>
+      <option value="title">By title</option>
+      <option value="recent">By last used</option>
+    </select>
+    <button id="merge-all">Merge all here</button>
+    <button id="dedupe">Close duplicates</button>
+    <button id="stash-all">Stash everything</button>
+  </div>
+  <div class="tools" id="stash-tools" hidden>
+    <button id="import">Import HTML</button>
+    <button id="export-all">Export all as HTML</button>
+    <input type="file" id="import-file" accept=".html,.htm" hidden>
+  </div>
+</header>
+
+<main id="windows-view">
+  <aside>
+    <ul id="reads"></ul>
+    <h2>Domains</h2>
+    <ul id="domains"></ul>
+    <label><input type="checkbox" id="join"> Treat subdomains as one domain</label>
+    <label title="Treats links that differ only by tags such as utm_source or fbclid as the same page"><input type="checkbox" id="ignore-tracking"> Ignore tracking tags in duplicates</label>
+    <label title="Counts the words on each open page. Needs permission to read sites; nothing leaves your browser."><input type="checkbox" id="read-pages"> Read pages to judge length</label>
+    <label><input type="checkbox" id="stash-pinned"> Stash pinned tabs too</label>
+  </aside>
+  <div id="columns"></div>
+</main>
+<main id="stash-view" hidden></main>
+
+<div id="dock">
+  <div id="toast" role="status" hidden></div>
+  <form id="group-panel" aria-label="Add selected tabs to a group" hidden>
+    <div id="group-list"></div>
+    <input id="group-name" placeholder="New group name" aria-label="Group name" autocomplete="off" maxlength="80">
+    <button>Create group</button>
+  </form>
+  <div id="selection" role="toolbar" aria-label="Selected tabs" hidden></div>
+</div>
+<script type="module" src="organizer.js"></script>
+</body>
+</html>
