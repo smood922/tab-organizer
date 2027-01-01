@@ -65,6 +65,10 @@ In `chrome.storage.local`, in this browser profile only. It is not synced, and
 **removing the extension deletes it**. Use Export to keep a copy: the file is
 standard bookmark HTML, which any browser (or Import here) can read.
 
+## Privacy
+
+Nothing leaves your browser. See the [privacy policy](PRIVACY.md).
+
 ## Limits
 
 - Incognito/InPrivate windows are excluded on purpose, so their URLs are never saved.
