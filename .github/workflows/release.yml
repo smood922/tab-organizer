@@ -74,4 +74,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
-            --notes-file dist/notes.md dist/tab-organizer.crx dist/tab-organizer.zip dist/updates.xml
+            --notes-file dist/notes.md dist/tab-organizer.crx dist/tab-organizer.zip \
+            dist/tab-organizer-store.zip dist/updates.xml

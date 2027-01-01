@@ -78,7 +78,8 @@ remove the extension first, because that deletes the stash.
 ## Releases
 
 `.github/workflows/release.yml` tests every push and pull request. Pushing a version tag also builds
-and publishes a GitHub release with `tab-organizer.zip`, a signed `tab-organizer.crx` and `updates.xml`.
+and publishes a GitHub release with `tab-organizer.zip` (for Load unpacked), `tab-organizer-store.zip`
+(for store uploads), a signed `tab-organizer.crx` and `updates.xml`.
 
 ### One-time setup: the signing key
 
@@ -106,7 +107,7 @@ Chrome and Edge on Windows and macOS block a CRX that is dragged in from outside
 come through the `ExtensionInstallForcelist` policy on a managed computer. The exact policy
 value is under [Extension ID](#extension-id), and installed copies then update from the latest release. This needs the repository
 to be public, because browsers cannot sign in to download from a private one. On an unmanaged computer,
-use the zip with Load unpacked, or publish the zip to a store.
+use the zip with Load unpacked, or publish `tab-organizer-store.zip` to a store.
 
 The CRX and the unpacked install have different IDs, so they keep separate stashes. Use Export and Import
 to move a stash between them. Don't run both at once.

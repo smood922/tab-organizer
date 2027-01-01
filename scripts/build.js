@@ -1,6 +1,7 @@
 // Packages the extension into dist/:  node scripts/build.js
 //
-//   tab-organizer.zip   unpacked install, or upload to a store
+//   tab-organizer.zip   for Load unpacked
+//   tab-organizer-store.zip   for upload to the Chrome Web Store or Edge Add-ons
 //   tab-organizer.crx   signed package (CRX3), when CRX_PRIVATE_KEY holds a PEM RSA key
 //   updates.xml         update manifest for policy installs, when GITHUB_REPOSITORY is also set
 //
@@ -31,6 +32,11 @@ function zip(file, contents, inside = '.') {
 zip('tab-organizer.zip', manifest, 'tab-organizer');
 console.log(`tab-organizer.zip  version ${manifest.version}`);
 
+// Stores and CRX files assign their own ID, so the unpacked install's "key" is dropped.
+// The Chrome Web Store rejects a new item that has one, and wants the manifest at the top level.
+const { key: _, ...unkeyed } = manifest;
+zip('tab-organizer-store.zip', unkeyed);
+
 if (!process.env.CRX_PRIVATE_KEY) {
   console.log('CRX_PRIVATE_KEY is not set, so no CRX was built');
   return;
@@ -47,8 +53,7 @@ const u32 = (n) => { const b = Buffer.alloc(4); b.writeUInt32LE(n); return b; };
 const varint = (n) => { const out = []; for (; n > 127; n >>>= 7) out.push((n & 127) | 128); return Buffer.from([...out, n]); };
 const field = (no, data) => Buffer.concat([varint(no * 8 + 2), varint(data.length), data]);
 
-// The unpacked install's "key" is dropped: a CRX takes its ID from its signature.
-const { key: _, ...packed } = manifest;
+const packed = { ...unkeyed };
 if (releases) packed.update_url = `${releases}/latest/download/updates.xml`;
 zip('crx.zip', packed);
 const body = fs.readFileSync(path.join(dist, 'crx.zip'));
