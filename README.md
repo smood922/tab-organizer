@@ -2,6 +2,18 @@
 
 Plain JavaScript, Manifest V3, no build step, no network requests of its own.
 
+![All windows and their tabs on one page, with three tabs selected](store/1-windows.png)
+
+<details>
+<summary>More screenshots</summary>
+
+![Sending selected tabs to a named group](store/2-groups.png)
+![Duplicate tabs highlighted across windows](store/3-duplicates.png)
+![Stashed tabs saved as lists of links](store/4-stash.png)
+![Longer reads found and selected, in the dark theme](store/5-long-reads.png)
+
+</details>
+
 ## Install
 
 1. Download `tab-organizer.zip` from the latest release and unzip it somewhere permanent. The browser loads it from there each time it starts.
@@ -115,6 +127,15 @@ use the zip with Load unpacked, or publish `tab-organizer-store.zip` to a store.
 
 The CRX and the unpacked install have different IDs, so they keep separate stashes. Use Export and Import
 to move a stash between them. Don't run both at once.
+
+## Chrome Web Store
+
+Everything for the store listing is in [`store/`](store): the description and links to paste in are in
+[LISTING.md](store/LISTING.md), next to the screenshots and promo tile. `node store/screenshots.js`
+retakes the images from the real extension, using invented sites.
+
+Upload `tab-organizer-store.zip`, from a release or from `node scripts/build.js`. The other zip is for
+Load unpacked, and the store rejects it with "key field is not allowed in manifest".
 
 ## Tests
 
