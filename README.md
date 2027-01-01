@@ -8,6 +8,19 @@ Plain JavaScript, Manifest V3, no build step, no network requests of its own.
 2. Go to `chrome://extensions` or `edge://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose this folder.
 
+### Extension ID
+
+| Install | ID |
+|---|---|
+| CRX from a release | `cmopdlnodlljlahjilmcmhfjeokkofpk` |
+| Load unpacked | `aijkcmhnjjbgdblnfflnjipeelohgblk` |
+
+The `ExtensionInstallForcelist` policy value for the CRX (see [Installing the CRX](#installing-the-crx)):
+
+```
+cmopdlnodlljlahjilmcmhfjeokkofpk;https://github.com/smood922/tab-organizer/releases/latest/download/updates.xml
+```
+
 Shortcuts can be changed at `chrome://extensions/shortcuts` (or the `edge://` equivalent).
 
 | Shortcut | Action (also on the toolbar icon's right-click menu, except the first) |
@@ -90,8 +103,8 @@ git push origin v1.4.0
 ### Installing the CRX
 
 Chrome and Edge on Windows and macOS block a CRX that is dragged in from outside their stores. It has to
-come through the `ExtensionInstallForcelist` policy on a managed computer. The release notes give the
-exact policy value, and installed copies then update from the latest release. This needs the repository
+come through the `ExtensionInstallForcelist` policy on a managed computer. The exact policy
+value is under [Extension ID](#extension-id), and installed copies then update from the latest release. This needs the repository
 to be public, because browsers cannot sign in to download from a private one. On an unmanaged computer,
 use the zip with Load unpacked, or publish the zip to a store.
 
